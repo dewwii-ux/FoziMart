@@ -99,6 +99,96 @@ class _RegisterPageState extends State<RegisterPage> {
     );
   }
 
+  // PANEL KIRI - SAMA SEPERTI LOGIN
+
+  Widget buildIllustration() {
+    return Container(
+      color: registerBackground,
+      padding: const EdgeInsets.all(35),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            children: [
+              Icon(
+                Icons.ac_unit,
+                color: registerOrange,
+                size: 38,
+              ),
+              SizedBox(width: 10),
+              Text(
+                'FoziMart',
+                style: TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.bold,
+                  color: registerDark,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 45),
+
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(25),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFE5C2),
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: const Column(
+              children: [
+                Icon(
+                  Icons.local_dining,
+                  size: 120,
+                  color: registerOrange,
+                ),
+
+                SizedBox(height: 20),
+
+                Text(
+                  'Frozen Food Favoritmu, '
+                  'Semua Ada di Sini!',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 25,
+                    fontWeight: FontWeight.bold,
+                    color: registerDark,
+                  ),
+                ),
+
+                SizedBox(height: 12),
+
+                Text(
+                  'Belanja berbagai produk frozen food '
+                  'dengan mudah dan praktis.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: Colors.black54,
+                    height: 1.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 30),
+
+          const Center(
+            child: Text(
+              '✓ Praktis • Mudah • Terpercaya',
+              style: TextStyle(color: registerDark),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // TEXT FIELD
+
   Widget buildTextField({
     required String label,
     required String hint,
@@ -118,7 +208,9 @@ class _RegisterPageState extends State<RegisterPage> {
             color: registerDark,
           ),
         ),
+
         const SizedBox(height: 9),
+
         TextField(
           controller: controller,
           keyboardType: keyboardType,
@@ -142,11 +234,13 @@ class _RegisterPageState extends State<RegisterPage> {
     );
   }
 
+  // PANEL KANAN - FORM REGISTER
+
   Widget buildRegisterForm() {
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(
-          horizontal: 28,
+          horizontal: 24,
           vertical: 30,
         ),
         child: ConstrainedBox(
@@ -159,7 +253,9 @@ class _RegisterPageState extends State<RegisterPage> {
                 color: registerOrange,
                 size: 55,
               ),
+
               const SizedBox(height: 18),
+
               const Text(
                 'Buat Akun FoziMart',
                 textAlign: TextAlign.center,
@@ -169,7 +265,9 @@ class _RegisterPageState extends State<RegisterPage> {
                   color: registerDark,
                 ),
               ),
+
               const SizedBox(height: 9),
+
               const Text(
                 'Daftar sekarang dan mulai belanja!',
                 textAlign: TextAlign.center,
@@ -178,6 +276,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   fontSize: 14,
                 ),
               ),
+
               const SizedBox(height: 32),
 
               buildTextField(
@@ -186,6 +285,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 icon: Icons.person_outline,
                 controller: nameController,
               ),
+
               const SizedBox(height: 20),
 
               buildTextField(
@@ -195,6 +295,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
               ),
+
               const SizedBox(height: 20),
 
               buildTextField(
@@ -216,6 +317,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 20),
 
               buildTextField(
@@ -238,9 +340,11 @@ class _RegisterPageState extends State<RegisterPage> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 30),
 
               SizedBox(
+                width: double.infinity,
                 height: 54,
                 child: ElevatedButton(
                   onPressed: isLoading ? null : handleRegister,
@@ -265,28 +369,32 @@ class _RegisterPageState extends State<RegisterPage> {
                         ),
                 ),
               ),
+
               const SizedBox(height: 22),
 
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Flexible(
-                    child: Text(
+              Center(
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 2,
+                  children: [
+                    const Text(
                       'Sudah punya akun?',
                       style: TextStyle(color: Colors.grey),
                     ),
-                  ),
-                  TextButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: const Text(
-                      'Login',
-                      style: TextStyle(
-                        color: registerOrange,
-                        fontWeight: FontWeight.bold,
+
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text(
+                        'Login Sekarang',
+                        style: TextStyle(
+                          color: registerOrange,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -304,19 +412,12 @@ class _RegisterPageState extends State<RegisterPage> {
     super.dispose();
   }
 
+  // RESPONSIVE LAYOUT
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: registerBackground,
-        foregroundColor: registerDark,
-        elevation: 0,
-        title: const Text(
-          'Daftar Akun',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-      ),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -324,46 +425,10 @@ class _RegisterPageState extends State<RegisterPage> {
               return Row(
                 children: [
                   Expanded(
-                    flex: 5,
-                    child: Container(
-                      color: registerBackground,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.ac_unit,
-                            size: 90,
-                            color: registerOrange,
-                          ),
-                          const SizedBox(height: 20),
-                          const Text(
-                            'FoziMart',
-                            style: TextStyle(
-                              fontSize: 34,
-                              fontWeight: FontWeight.bold,
-                              color: registerDark,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 35),
-                            child: Text(
-                              'Frozen Food Favoritmu, Semua Ada di Sini!',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 18,
-                                color: Colors.black54,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    flex: 6,
+                    child: buildIllustration(),
                   ),
-                  const Expanded(
-                    flex: 5,
-                    child: SizedBox(),
-                  ),
+
                   Expanded(
                     flex: 5,
                     child: buildRegisterForm(),
@@ -372,7 +437,52 @@ class _RegisterPageState extends State<RegisterPage> {
               );
             }
 
-            return buildRegisterForm();
+            return Column(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: Container(
+                    width: double.infinity,
+                    color: registerBackground,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.ac_unit,
+                          color: registerOrange,
+                          size: 55,
+                        ),
+
+                        const SizedBox(height: 8),
+
+                        const Text(
+                          'FoziMart',
+                          style: TextStyle(
+                            fontSize: 29,
+                            fontWeight: FontWeight.bold,
+                            color: registerDark,
+                          ),
+                        ),
+
+                        const SizedBox(height: 8),
+
+                        const Text(
+                          'Frozen Food Favoritmu!',
+                          style: TextStyle(
+                            color: Colors.black54,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                Expanded(
+                  flex: 5,
+                  child: buildRegisterForm(),
+                ),
+              ],
+            );
           },
         ),
       ),

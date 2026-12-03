@@ -130,17 +130,15 @@ class ApiService {
     required String password,
   }) async {
     final response = await http.post(
-      Uri.parse('$baseUrl/auth/login'),
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: jsonEncode({
-        'email': email,
-        'password': password,
-      }),
-    );
-
+  Uri.parse('$baseUrl/auth/login'),
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: jsonEncode({
+    'email': email,
+    'password': password,
+  }),
+);
     final data = jsonDecode(response.body);
     final receivedToken = data['data']?['token'];
 
